@@ -7,7 +7,7 @@ const user = JSON.parse(localStorage.user || 'null');   // saved at login
 
 // api('path', 'POST', {data}) sends a request to the backend and returns its JSON reply.
 async function api(path, method = 'GET', body) {
-  const r = await fetch('/api/' + path, { method, headers: { 'Content-Type': 'application/json', token: localStorage.token || '' },
+  const r = await fetch('/api/' + path, { method, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined });
   const text = await r.text();
   let data;

@@ -9,6 +9,8 @@
 <label class="field"><span>Password</span><div class="pw-wrap"><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"><button type="button" class="toggle-pw" id="togglePwBtn" onclick="togglePassword()" title="Show/hide password" aria-label="Toggle password visibility">👁</button></div></label>
 <button class="submit" type="submit">Sign in</button><div id="message" class="error" role="alert"></div>
 <div class="demo"><strong>Local demo accounts</strong><br>Admin: admin@sccvalenzuela.edu.ph<br>Teacher: reyes@sccvalenzuela.edu.ph<br>Adviser: adviser@sccvalenzuela.edu.ph<br>Student: juan@sccvalenzuela.edu.ph · Parent: parent@sccvalenzuela.edu.ph<br>Password for all: <strong>pass123</strong></div></form></section>
+<footer class="login-footer">© 2026 St. Catherine College of Valenzuela, Inc. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+<style>.login-footer{position:absolute;bottom:18px;left:0;right:0;text-align:center;padding:0 12px;color:#687970;font:13px/1.5 'Trebuchet MS',Verdana,sans-serif}.login-footer a{color:#176b4a;text-decoration:none;margin:0 5px}.login-footer a:hover{text-decoration:underline}@media(max-width:760px){.login-footer{position:static;padding:18px 10px;background:#f4f8f4}}</style>
 <script>
 function togglePassword() {
   const pw = document.getElementById('password');

@@ -37,7 +37,7 @@ function announcements_for(PDO $p,array $u): array {
 }
 $m=$_SERVER['REQUEST_METHOD']??'GET';$path=api_path();$in=input_data();
 try {
- if($m==='GET'&&$path==='/test'){$p->prepare('INSERT INTO tests(message,school) VALUES(?,?)')->execute(['MySQL is working!','St. Catherine College of Valenzuela City']);reply(['success'=>true,'message'=>'Data saved to MySQL!']);}
+ if($m==='GET'&&$path==='/test'){$pdo->prepare('INSERT INTO tests(message,school) VALUES(?,?)')->execute(['MySQL is working!','St. Catherine College of Valenzuela City']);reply(['success'=>true,'message'=>'Data saved to MySQL!']);}
  if($m==='POST'&&$path==='/login'){$email=strtolower(trim((string)($in['email']??'')));$u=fetch_one($pdo,'SELECT * FROM users WHERE email=?',[$email]);if(!$u||!password_verify((string)($in['password']??''),$u['password']))reply(['error'=>'Email or password is incorrect.'],401);session_regenerate_id(true);$_SESSION['user']=clean_user($u);reply(['token'=>session_id(),'user'=>clean_user($u)]);}
  if($m==='POST'&&$path==='/logout'){auth_user();$_SESSION=[];session_destroy();reply(['ok'=>true]);}
  if($m==='GET'&&$path==='/me')reply(clean_user(auth_user()));
